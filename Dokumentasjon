@@ -1,0 +1,49 @@
+Kort dokumentasjon Arbeidskrav emne 7 8(Tobias berg sørensen)
+
+I dette prosjektet har jeg laget en nettside for et fiktivt surfeselskap som heter Point Break. Siden består av en forside med et stort hero-bilde og tekst som kan endres i Payload-admin, en kursseksjon og en reisebrevseksjon. Alt innholdet hentes dynamisk fra Payload CMS, og databasen bruker SQLite.
+
+
+
+Hva jeg har laget:
+
+Forsiden har et stort hero-bilde der både tittel, tekst og bilde kan endres i admin-panelet. Under det listes alle kursene som legges inn i Payload, med pris, plasser, highlights og to knapper for “Les mer” og “Bestill”.
+
+Reisebrevene vises også på forsiden, og man kan trykke på dem for å åpne en dedikert side hvor hele teksten vises. Teksten redigeres med rich-text editor i admin.
+
+Payload-admin brukes for å administrere alt: kurs, reisebrev, hero-innstillinger og opplastede bilder.
+
+
+
+Hvordan jeg jobbet:
+
+Jeg startet med å få Next.js og Payload til å fungere sammen. Det tok litt tid å forstå hvordan Payload må initialiseres riktig i app-routeren til Next, og jeg fikk mange rare feil i starten, spesielt rundt SSR, payload.init og databasen.
+
+Da jeg fikk databasen opp med SQLite fungerte det bedre, men jeg brukte mye tid på paths og feil som kom av at Payload ikke fant collections eller ikke klarte å hente configen.
+
+Jeg jobbet mest på én fil om gangen og testet hele tiden i nettleseren. Det ble en del “prøv-og-feil”, spesielt med bilder og rich text.
+
+
+
+Problemer underveis:
+
+Jeg fikk ganske mange tekniske feil, blant annet:
+
+Payload klarte ikke å finne collections
+
+Media-opplastinger feilet pga. feil sti
+
+Hydreringsfeil i Next.js
+
+ImportMap-problemer
+
+Slug-søk på reisebrev feilet i starten
+
+Images viste ikke før jeg lagde en fallback-løsning
+
+Men det verste var at git-repoet mitt ble ødelagt rett før innlevering. Repoet begynte å krangle og ville ikke pushe endringer, og jeg brukte en del tid på å prøve å fikse det. Til slutt lagde jeg bare et helt nytt repo og flyttet hele prosjektet manuelt. Det var stressende og tok tid, men det funket til slutt.
+
+
+
+Oppsummering:
+
+Jeg fikk til slutt alt til å fungere slik oppgaven krevde: hero som kan endres, kurs og reisebrev fra admin-panel, ruter som kan åpnes, og styling som passer temaet. Det ble mer jobb enn jeg trodde, men jeg fikk lært mye om Next.js, Payload og feilsøking under press.

@@ -1,0 +1,298 @@
+:root {
+  --ocean-deep: #022b42;
+  --ocean: #056a8a;
+  --ocean-light: #3bb8d8;
+  --foam: #e9f5fa;
+  --sun: #ff9e3d;
+  --sand: #f6e9d5;
+  --white: #ffffff;
+
+  --cardGlass: rgba(255,255,255,0.55);
+  --cardBorder: rgba(255,255,255,0.45);
+
+  --radius: 18px;
+  --shadow: 0 10px 30px rgba(0,0,0,0.12);
+  --shadow-strong: 0 20px 45px rgba(0,0,0,0.18);
+
+  font-family: "Inter", sans-serif;
+  color: var(--ocean-deep);
+}
+
+/* ==== PAGE BACKGROUND ==== */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(
+      180deg,
+      var(--ocean-deep) 0%,
+      var(--ocean) 35%,
+      var(--ocean-light) 55%,
+      var(--sand) 100%
+  );
+  min-height: 100vh;
+  background-attachment: fixed;
+}
+
+/* ==== HEADER ==== */
+
+.site-header {
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+  padding: 14px 26px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.site-header nav a {
+  text-decoration: none;
+  color: var(--white);
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+.site-header nav a:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+/* ==== HERO SECTION ==== */
+
+.hero--with-image {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  padding: 70px 0;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  margin-bottom: 28px;
+  color: #fff;
+}
+
+.hero--with-image .hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+}
+
+/* tekst-boksen på bildet */
+.hero-text {
+  max-width: 720px;
+  background: rgba(255,255,255,0.06);
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+  color: #fff;
+  backdrop-filter: blur(4px);
+}
+
+.hero-title {
+  margin: 0 0 8px 0;
+  font-size: 38px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+
+.hero-sub {
+  margin: 0 0 14px 0;
+  color: rgba(255,255,255,0.92);
+  font-size: 16px;
+}
+
+/* CTA-knapp */
+.btn.hero-cta {
+  display: inline-block;
+  background: linear-gradient(180deg,#ff8a3d,#ff7a21);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.16);
+}
+
+/* ==== SECTIONS ==== */
+
+.section {
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,0.3);
+  padding: 40px;
+  border-radius: 22px;
+  max-width: 1100px;
+  margin: 30px auto;
+  box-shadow: var(--shadow);
+}
+
+.page h2 {
+  color: #ffffff;
+  font-size: 30px;
+  margin: 40px 0 10px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+
+.no-courses {
+  color: rgba(255,255,255,0.9);
+  font-size: 15px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.25);
+}
+
+/* ==== COURSE GRID ==== */
+
+.course-card {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-strong);
+  border: 1px solid rgba(255,255,255,0.25);
+  transition: transform 0.25s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-6px);
+}
+
+.course-image {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+/* Gradient fra bunn til topp */
+.course-image::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 65%;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.70),
+    rgba(0,0,0,0.25),
+    rgba(0,0,0,0)
+  );
+}
+
+/* Tekst over bildet */
+.course-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  color: white;
+  padding: 16px;
+}
+
+.course-content h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.course-content .meta {
+  margin: 0 0 8px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.course-content .highlights {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+/* ==== TRAVELOGUES ==== */
+
+.travelogue-card {
+  height: 300px;
+}
+
+.course-image {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.course-image::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 65%;
+  background: linear-gradient(
+    to top,
+    rgba(2,44,67,0.78),
+    rgba(2,44,67,0.45),
+    rgba(2,44,67,0.12),
+    rgba(2,44,67,0.00)
+  );
+}
+
+.course-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  color: #fff;
+  padding: 22px;
+  max-width: 60%;
+}
+.course-content h3 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 800;
+  color: #fff;
+}
+.course-content .meta {
+  margin-bottom: 8px;
+  color: rgba(255,255,255,0.9);
+  font-size: 13px;
+}
+.course-content .highlights {
+  margin: 0;
+  color: rgba(255,255,255,0.92);
+  font-size: 15px;
+}
+
+@media (max-width: 880px) {
+  .travelogue-card { height: 260px; }
+  .course-content { max-width: 100%; padding: 16px; }
+  .course-image::after { height: 70%; }
+}
+
+/* ==== BUTTONS ==== */
+
+.admin-btn {
+  background: linear-gradient(90deg, var(--sun), #ffba72);
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(255,158,61,0.35);
+}
+
+.admin-btn:hover {
+  transform: translateY(-2px);
+}
